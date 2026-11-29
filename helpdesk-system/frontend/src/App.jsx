@@ -49,6 +49,7 @@ function App() {
 
   return (
     <div className="app">
+
       {/* NAVBAR */}
       <nav className="navbar">
         <div className="nav-left">
@@ -94,6 +95,13 @@ function App() {
           onDelete={deleteTicket}
         />
       )}
+
+      {/* FOOTER */}
+      <footer className="footer">
+        This is a personal portfolio project for demonstration purposes only.
+        Not affiliated with or endorsed by the University of Peradeniya.
+      </footer>
+
     </div>
   );
 }
