@@ -23,28 +23,39 @@ function App() {
     fetchTickets();
   };
 
-  const updateTicket = async (id, data) => {
-    await axios.patch(`/api/tickets/${id}`, data);
-    fetchTickets();
-  };
-
-  const deleteTicket = async (id) => {
-    await axios.delete(`/api/tickets/${id}`);
-    fetchTickets();
-  };
-
-  const handleAdminLogin = (username, password) => {
-    if (username === 'admin' && password === 'peradeniya2024') {
-      setAdminLoggedIn(true);
-      setLoginError('');
-    } else {
+  const handleAdminLogin = async (username, password) => {
+    try {
+      const res = await axios.post('/api/auth/login', { username, password });
+      if (res.data.success) {
+        sessionStorage.setItem('adminToken', res.data.token);
+        setAdminLoggedIn(true);
+        setLoginError('');
+      }
+    } catch (err) {
       setLoginError('Invalid credentials. Please try again.');
     }
   };
 
   const handleLogout = () => {
+    sessionStorage.removeItem('adminToken');
     setAdminLoggedIn(false);
     setView('student');
+  };
+
+  const updateTicket = async (id, data) => {
+    const token = sessionStorage.getItem('adminToken');
+    await axios.patch(`/api/tickets/${id}`, data, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    fetchTickets();
+  };
+
+  const deleteTicket = async (id) => {
+    const token = sessionStorage.getItem('adminToken');
+    await axios.delete(`/api/tickets/${id}`, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    fetchTickets();
   };
 
   return (
